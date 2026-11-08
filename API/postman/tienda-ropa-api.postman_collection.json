@@ -1,0 +1,69 @@
+{
+  "info": {
+    "name": "Tienda de ropa - API REST",
+    "description": "CRUD de usuarios, marcas, prendas y ventas, además de los tres reportes. Configurar baseUrl y token en las variables de colección.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:5000" },
+    { "key": "token", "value": "" },
+    { "key": "usuarioId", "value": "REEMPLAZAR_POR_OBJECTID" },
+    { "key": "marcaId", "value": "1" },
+    { "key": "prendaId", "value": "101" },
+    { "key": "ventaId", "value": "1001" }
+  ],
+  "item": [
+    {
+      "name": "Usuarios",
+      "item": [
+        { "name": "Listar usuarios", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/usuarios" } },
+        { "name": "Consultar usuario", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/usuarios/{{usuarioId}}" } },
+        { "name": "Crear usuario", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Usuario de prueba\",\n  \"correo\": \"prueba.api@email.com\",\n  \"telefono\": \"8888-0000\",\n  \"fecha_registro\": \"2026-11-08\"\n}" }, "url": "{{baseUrl}}/api/v1/usuarios" } },
+        { "name": "Actualizar usuario", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"telefono\": \"8888-1111\"\n}" }, "url": "{{baseUrl}}/api/v1/usuarios/{{usuarioId}}" } },
+        { "name": "Eliminar usuario", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/v1/usuarios/{{usuarioId}}" } }
+      ]
+    },
+    {
+      "name": "Marcas",
+      "item": [
+        { "name": "Listar marcas", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/marca" } },
+        { "name": "Consultar marca", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/marca/{{marcaId}}" } },
+        { "name": "Crear marca", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"_id\": 90,\n  \"nombre\": \"Marca de prueba API\",\n  \"pais\": \"Costa Rica\"\n}" }, "url": "{{baseUrl}}/api/v1/marca" } },
+        { "name": "Actualizar marca", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"pais\": \"Costa Rica\"\n}" }, "url": "{{baseUrl}}/api/v1/marca/90" } },
+        { "name": "Eliminar marca", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/v1/marca/90" } }
+      ]
+    },
+    {
+      "name": "Prendas",
+      "item": [
+        { "name": "Listar prendas", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/prendas" } },
+        { "name": "Consultar prenda", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/prendas/{{prendaId}}" } },
+        { "name": "Crear prenda", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"_id\": 190,\n  \"nombre\": \"Prenda de prueba API\",\n  \"precio\": 20.0,\n  \"stock\": 10,\n  \"id_marca\": 1\n}" }, "url": "{{baseUrl}}/api/v1/prendas" } },
+        { "name": "Actualizar prenda", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"stock\": 9\n}" }, "url": "{{baseUrl}}/api/v1/prendas/190" } },
+        { "name": "Eliminar prenda", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/v1/prendas/190" } }
+      ]
+    },
+    {
+      "name": "Ventas",
+      "item": [
+        { "name": "Listar ventas", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/ventas" } },
+        { "name": "Consultar venta", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/ventas/{{ventaId}}" } },
+        { "name": "Crear venta", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"_id\": 1990,\n  \"id_prenda\": 101,\n  \"cantidad\": 1,\n  \"fecha\": \"2026-11-08\",\n  \"total\": 22.5\n}" }, "url": "{{baseUrl}}/api/v1/ventas" } },
+        { "name": "Actualizar venta", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"cantidad\": 2,\n  \"total\": 45.0\n}" }, "url": "{{baseUrl}}/api/v1/ventas/1990" } },
+        { "name": "Eliminar venta", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/v1/ventas/1990" } }
+      ]
+    },
+    {
+      "name": "Reportes",
+      "item": [
+        { "name": "Marcas con ventas", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/reportes/marcas-con-ventas" } },
+        { "name": "Prendas vendidas y stock", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/reportes/prendas-vendidas-stock" } },
+        { "name": "Top 5 marcas", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/reportes/top-marcas" } }
+      ]
+    }
+  ]
+}
