@@ -1,6 +1,6 @@
 import os
 from dotenv import load_dotenv
-from flask import Flask, jsonify
+from flask import Flask, jsonify, request
 from flask.json.provider import DefaultJSONProvider
 from bson import ObjectId
 from pymongo import MongoClient
@@ -28,6 +28,23 @@ def create_app():
     client = MongoClient(app.config["MONGO_URI"], serverSelectionTimeoutMS=5000)
     app.extensions["mongo_client"] = client
     app.extensions["mongo_db"] = client[app.config["MONGO_DB"]]
+
+    # El front-end se sirve por separado (por ejemplo, desde localhost:5500).
+    # Permite las peticiones Ajax desde ese servidor y sus preflight OPTIONS.
+    @app.after_request
+    def habilitar_cors(respuesta):
+        origen = request.headers.get("Origin", "")
+        if origen.startswith(("http://localhost:", "http://127.0.0.1:")):
+            respuesta.headers["Access-Control-Allow-Origin"] = origen
+            respuesta.headers["Vary"] = "Origin"
+            respuesta.headers["Access-Control-Allow-Headers"] = "Authorization, Content-Type"
+            respuesta.headers["Access-Control-Allow-Methods"] = "GET, POST, PUT, DELETE, OPTIONS"
+        return respuesta
+
+    @app.before_request
+    def responder_preflight():
+        if request.method == "OPTIONS":
+            return "", 204
 
     # Se protege toda la API, incluidos los endpoints de reportes.
     app.before_request(requerir_token)

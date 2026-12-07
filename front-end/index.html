@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4ef">
+  <title>Prendas | Tienda de ropa</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Tienda de ropa, inicio">
+        <span class="brand-mark">TR</span>
+        <span><strong>TIENDA DE ROPA</strong><small>Administración</small></span>
+      </a>
+      <span class="topbar-note"><span class="status-dot"></span> Gestión de inventario</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">CATÁLOGO · INVENTARIO</p>
+      <h1>Prendas</h1>
+      <p class="intro-copy">Administra los productos de la tienda desde un solo lugar.</p>
+    </section>
+
+    <section class="connection-card" aria-labelledby="connection-title">
+      <div class="connection-heading">
+        <div><p class="eyebrow">CONEXIÓN</p><h2 id="connection-title">Conectar con la API</h2></div>
+        <span id="connectionState" class="connection-state">Sin conectar</span>
+      </div>
+      <form id="connectionForm" class="connection-form">
+        <label class="field"><span>Dirección de la API</span><input id="apiUrl" type="url" value="http://127.0.0.1:5000/api/v1" required></label>
+        <label class="field"><span>Bearer Token</span><input id="apiToken" type="password" placeholder="Token configurado en la API" autocomplete="off" required></label>
+        <button class="button button-dark connect-button" type="submit">Conectar</button>
+      </form>
+      <p class="helper-text">El token se mantiene solo en esta pestaña y se borra al cerrarla.</p>
+    </section>
+
+    <section class="workspace" aria-label="Administración de prendas">
+      <div class="workspace-head">
+        <div><p class="eyebrow">INVENTARIO</p><h2>Listado de prendas</h2></div>
+        <button id="newGarmentButton" class="button button-accent" type="button">＋ Nueva prenda</button>
+      </div>
+      <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Prenda</th><th>Marca</th><th>Precio</th><th>Stock</th><th><span class="sr-only">Acciones</span></th></tr></thead>
+          <tbody id="garmentsBody"><tr><td class="empty-row" colspan="6">Conecta la API para cargar las prendas.</td></tr></tbody>
+        </table>
+      </div>
+      <div class="table-footer"><span id="garmentCount">0 prendas</span><button id="refreshButton" class="text-button" type="button">↻ Actualizar lista</button></div>
+    </section>
+
+
+<section class="workspace reports-section" aria-label="Reportes de ventas">
+  <div class="workspace-head">
+    <div>
+      <p class="eyebrow">ANÁLISIS</p>
+      <h2>Reportes de ventas</h2>
+    </div>
+    <button id="loadReportsButton" class="button button-accent" type="button">
+      Actualizar reportes
+    </button>
+  </div>
+
+  <h3>Marcas con al menos una venta</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Marca</th><th>País</th></tr>
+      </thead>
+      <tbody id="brandsReportBody">
+        <tr><td colspan="2" class="empty-row">Conecta la API para consultar este reporte.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Prendas vendidas y stock restante</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Prenda</th><th>Cantidad vendida</th><th>Stock restante</th></tr>
+      </thead>
+      <tbody id="garmentsReportBody">
+        <tr><td colspan="3" class="empty-row">Conecta la API para consultar este reporte.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Las cinco marcas más vendidas</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Marca</th><th>Cantidad de ventas</th></tr>
+      </thead>
+      <tbody id="topBrandsReportBody">
+        <tr><td colspan="2" class="empty-row">Conecta la API para consultar este reporte.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+    <footer>TIENDA DE ROPA <span>·</span> Panel de inventario</footer>
+  </main>
+
+  <dialog id="garmentDialog" class="garment-dialog">
+    <form id="garmentForm" class="dialog-card">
+      <div class="dialog-head"><div><p class="eyebrow">CATÁLOGO</p><h2 id="dialogTitle">Nueva prenda</h2></div><button id="closeDialogButton" class="icon-button" type="button" aria-label="Cerrar">×</button></div>
+      <input id="garmentMode" type="hidden" value="create">
+      <label class="field"><span>ID de la prenda</span><input id="garmentId" type="number" min="1" step="1" required></label>
+      <label class="field"><span>Nombre</span><input id="garmentName" type="text" maxlength="100" placeholder="Ej. Camisa Oversize" required></label>
+      <div class="form-row">
+        <label class="field"><span>Precio</span><input id="garmentPrice" type="number" min="0" step="0.01" placeholder="0.00" required></label>
+        <label class="field"><span>Stock</span><input id="garmentStock" type="number" min="0" step="1" placeholder="0" required></label>
+      </div>
+      <label class="field"><span>Marca</span><select id="garmentBrand" required><option value="">Selecciona una marca</option></select></label>
+      <div class="dialog-actions"><button id="cancelDialogButton" class="button button-light" type="button">Cancelar</button><button id="saveGarmentButton" class="button button-dark" type="submit">Guardar prenda</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
